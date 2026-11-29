@@ -26,7 +26,7 @@ object Logic_2108 {
     fun sinhMa(tienTo: String = "VE"): String = "${tienTo}%02d2108".format(stt2108++)
 
     fun kiemTraTen_2108(text: String, min: Int = 2, max: Int = 30): String? {
-        val trimmed = text.trim()
+        val trimmed = text.chuanHoaTen_2108()
         return if (trimmed.length !in min..max) null else trimmed
     }
 
