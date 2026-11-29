@@ -5,6 +5,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.example.vexe_23115141122108.databinding.ActivityMainBinding
 
 data class Vexe_2108(
     val ma_2108: String,
@@ -45,6 +46,56 @@ object Logic_2108 {
 
     fun dinhDangTien_2108(ma: String, ten: String, soLuong: Int, donGia: Double, tong: Double): String {
         return "Thành công: $ma | $ten | $soLuong lượt | Tổng: %,.0f đ".format(tong)
+    }
+}
+class MainActivity : AppCompatActivity() {
+
+    private lateinit var b: ActivityMainBinding
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        b = ActivityMainBinding.inflate(layoutInflater)
+        setContentView(b.root)
+
+        // 1. NÚT LƯU CHÍNH (btnLuu2108)
+        b.btnLuu.setOnClickListener {
+            b.edtTen.error = null
+            b.edtSoLuong.error = null
+            b.edtDonGia.error = null
+            b.tvKetQua.text = ""
+
+            var hopLe = true
+
+            // Ô 1: Tên (ten)
+            val ten = Logic_2108.kiemTraTen_2108(b.edtTen.text.toString(), min = 2, max = 30)
+            if (ten == null) {
+                b.edtTen.error = "Tên phải từ 2 đến 30 ký tự"
+                if (hopLe) b.edtTen.requestFocus()
+                hopLe = false
+            }
+
+            // Ô 2: Số lượng (soLuong)
+            val soLuong = Logic_2108.docSoLuong_2108(b.edtSoLuong.text.toString(), min = 1, max = 10)
+            if (soLuong == null) {
+                b.edtSoLuong.error = "Số lượng phải từ 1 đến 10 vé"
+                if (hopLe) b.edtSoLuong.requestFocus()
+                hopLe = false
+            }
+
+            // Ô 3: Đơn giá (donGia)
+            val donGia = Logic_2108.docDonGia_2108(b.edtDonGia.text.toString(), min = 1.0, max = 1_000_000.0)
+            if (donGia == null) {
+                b.edtDonGia.error = "Giá tiền phải lớn hơn 0"
+                if (hopLe) b.edtDonGia.requestFocus()
+                hopLe = false
+            }
+            // NẾU CÓ BẤT KỲ Ô NÀO LỖI HOẶC NULL THÌ DỪNG
+            if (!hopLe || ten == null || soLuong == null || donGia == null) {
+                return@setOnClickListener
+            }
+
+            // (Commit 4 c4save sẽ dán tiếp ngay tại đây)
+        }
     }
 }
 
